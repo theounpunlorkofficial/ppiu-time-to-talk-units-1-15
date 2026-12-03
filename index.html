@@ -46,7 +46,7 @@ p.lead{color:var(--mut);font-size:clamp(15px,2vw,19px);max-width:720px}
 .face{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:10px;border-radius:14px;border:1px solid var(--ln);background:var(--surf)}
 .face.bk{transform:rotateY(180deg);background:var(--surf2);border-color:var(--cy)}
 .face b{font-size:21px}.face em{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--go);font-style:normal;margin-top:4px;text-transform:uppercase}
-.face.bk span{font-size:15px}
+.face.bk span{font-size:15px}.face.bk .kh-word{font-family:inherit;font-size:clamp(17px,2vw,22px);line-height:1.45;color:var(--cy);font-weight:800}.face.bk .en-def{font-size:12px;line-height:1.35;color:var(--mut);margin-top:7px}.tap-hint{font-size:10px;color:var(--mut);margin-top:9px}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
 .gl{display:grid;gap:14px;grid-template-columns:1.2fr 1fr;margin-top:20px}
 @media(max-width:760px){.gl{grid-template-columns:1fr}}
@@ -118,6 +118,21 @@ header{border-bottom:2px solid var(--rd)}
 .scr{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:10px}
 .scr div{background:var(--surf2);border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;gap:8px}
 .tot{margin-top:12px;font-size:20px}
+
+/* Presentation enhancements */
+.overlay{display:none;position:fixed;inset:0;z-index:80;background:rgba(2,8,22,.82);backdrop-filter:blur(8px);padding:24px;overflow:auto}
+.overlay.open{display:block}.dialog{max-width:1050px;margin:3vh auto;background:var(--surf);border:1px solid var(--ln);border-radius:18px;padding:20px;box-shadow:0 20px 70px rgba(0,0,0,.35)}
+.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.dialog-head h2{margin:0}
+.overview-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}.overview-item{font:inherit;text-align:left;color:var(--tx);background:var(--surf2);border:1px solid var(--ln);border-radius:12px;padding:13px;cursor:pointer}.overview-item:hover,.overview-item.current{border-color:var(--cy);box-shadow:0 0 0 2px var(--glow)}.overview-item small{display:block;color:var(--mut);margin-top:5px}
+.notes-panel{display:none;position:fixed;right:16px;top:84px;bottom:82px;width:min(410px,calc(100vw - 32px));z-index:70;overflow:auto;padding:18px;background:var(--surf);border:1px solid var(--ln);border-radius:16px;box-shadow:0 18px 55px rgba(0,0,0,.35)}.notes-panel.open{display:block}.notes-panel p{line-height:1.65}.notes-panel li{margin:8px 0}
+#laserPointer{display:none;position:fixed;z-index:120;width:18px;height:18px;border-radius:50%;background:#ff3030;box-shadow:0 0 0 5px rgba(255,48,48,.2),0 0 18px 7px rgba(255,48,48,.65);pointer-events:none;transform:translate(-50%,-50%)}body.pointer-on #laserPointer{display:block;cursor:none}
+body.pointer-on,body.pointer-on *{cursor:none!important}
+body.presentation-mode header{position:fixed;top:12px;right:12px;left:auto;padding:6px;background:rgba(5,12,30,.88);border:1px solid rgba(255,255,255,.2);border-radius:12px;opacity:.18;transition:opacity .2s;z-index:40}body.presentation-mode header:hover{opacity:1}body.presentation-mode header .logo,body.presentation-mode header nav{display:none}body.presentation-mode main{max-width:1450px;padding-top:5vh;padding-bottom:100px}body.presentation-mode .foot{background:rgba(5,12,30,.9)}body.presentation-mode #bar{height:4px}
+body.presentation-mode .fade h1{font-size:clamp(48px,8vw,100px)}body.presentation-mode .fade h2{font-size:clamp(34px,5vw,58px)}body.presentation-mode .face b{font-size:clamp(22px,2vw,30px)}
+#classroomToggle{margin-left:4px}.quiz-pending{margin-top:14px;padding:12px;background:var(--surf2);border-radius:10px}
+@media(max-width:760px){header{flex-wrap:wrap;padding:8px}.header-extra{display:none}.notes-panel{top:10px;bottom:75px}.overlay{padding:10px}.dialog{padding:14px}}
+@media print{header,.foot,#bar,#splash,.tools,.overlay,.notes-panel{display:none!important}body{background:white;color:black}main{max-width:none}}
+
 </style>
 </head>
 <body>
@@ -129,10 +144,13 @@ header{border-bottom:2px solid var(--rd)}
 <span><b>PPIU</b><small>Phnom Penh International University</small></span></a>
 <div class="sp"></div>
 <nav class="units" id="nav"></nav>
-<button class="btn" id="lang" title="Language">EN | ខ្មែរ</button>
+<button class="btn" id="overviewBtn" title="Slide overview (O)">▦ Slides</button><button class="btn" id="notesBtn" title="Presenter notes (N)">▤ Notes</button><button class="btn" id="pointerBtn" title="Laser pointer (P)">◎ Pointer</button><button class="btn" id="fullBtn" title="Fullscreen (F)">⛶ Fullscreen</button><button class="btn" id="lang" title="Language">EN | ខ្មែរ</button>
 <button class="btn" id="theme" title="Theme">◐</button>
 </header>
 <main id="app"></main>
+<div id="overviewPanel" class="overlay" aria-hidden="true"><div class="dialog"><div class="dialog-head"><h2>Slide Overview</h2><button class="btn" data-close="overviewPanel">✕ Close</button></div><div id="overviewList" class="overview-list"></div></div></div>
+<div id="notesPanel" class="notes-panel" aria-hidden="true"><div class="dialog-head"><h2>Presenter Notes</h2><button class="btn" data-close="notesPanel">✕ Close</button></div><div id="notesContent"></div></div>
+<div id="laserPointer" aria-hidden="true"></div>
 <div class="foot"><button class="btn" id="prev">← Prev</button><div class="st" id="st"></div><button class="btn pri" id="next">Next →</button></div>
 <script src="https://theounpunlorkofficial.github.io/ppiu-units-11-15/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
@@ -165,6 +183,13 @@ const KH=[
 {th:"ការសួរថាអ្នកដទៃគិតយ៉ាងណា ការបញ្ចេញយោបល់ និងការយល់ស្រប ឬមិនយល់ស្របដោយសុភាព។",h:"ទម្រង់សំណួរសួរយោបល់ (Opinion question patterns)",r:"សម្រាប់សំណួរបើកចំហ ប្រើ what/how + នាម ឬ -ing។ ប្រើ “think about” សម្រាប់យោបល់ និង “think that” មុនប្រយោគពេញ។ សំណួរ Yes/No អាចចាប់ផ្តើមដោយ “Do you agree…?”",tip:"យល់ស្រប៖ “Yes, definitely.” / “I suppose so.”   មិនយល់ស្រប៖ “I’m not so sure.” / “No, not at all.”",w:["អ្វីដែលនរណាម្នាក់គិត","មានទស្សនៈដូចគ្នា","មានទស្សនៈខុសគ្នា","ប្រើដើម្បីចាប់ផ្តើមនិយាយទស្សនៈផ្ទាល់ខ្លួន","ប្រាកដណាស់ ដោយគ្មានការសង្ស័យ","គិត ឬជឿ","បង្ហាញក្តីស្រឡាញ់","មិនគួរសម","ថ្លៃ","ពេញនិយមក្នុងម៉ូត","មានអធ្យាស្រ័យ គួរសម","គំនិត ឬសំណូមពរ"]},
 {th:"ការនិយាយអំពីភាពយន្ត បទពិសោធន៍នៅរោងកុន និងការរៀបចំយប់មើលកុន។",h:"ការនិយាយអំពីភាពយន្ត (Talking about films)",r:"មេរៀនទី ១៥ ផ្តោតលើវាក្យសព្ទភាពយន្ត និងប្រធានបទពិភាក្សា មិនមែនច្បាប់វេយ្យាករណ៍មួយជាក់លាក់ទេ។ ទម្រង់ទាំងនេះជួយអ្នកពិពណ៌នាភាពយន្ត និងសួរពីចំណូលចិត្ត។",tip:"ជំនួយការនិយាយ៖ “The film was directed by…” / “The story was exciting.”",w:["ប្រភេទភាពយន្តដែលមានហេតុការណ៍រំភើប","ភាពយន្តដែលធ្វើឱ្យមនុស្សសើច","ភាពយន្តដែលធ្វើឱ្យភ័យខ្លាច","ភាពយន្តអំពីវិទ្យាសាស្ត្រ ឬអនាគតតាមការស្រមៃ","ធ្វើពីគំនូរ ឬរូបភាពកុំព្យូទ័រ","ភាពយន្តអំពីទិសខាងលិចអាមេរិកជំនាន់ដើម","អ្នកដឹកនាំការផលិតភាពយន្ត","តួឯក (តារាសម្តែងសំខាន់)","អក្សរលើអេក្រង់បង្ហាញការសន្ទនា","សំឡេងត្រូវបានជំនួសដោយភាសាផ្សេង","អ្នករិះគន់ភាពយន្ត","អត្ថបទផ្តល់យោបល់អំពីភាពយន្ត"]}
 ];
+const WORD_KH=[
+["និយាយច្រើន","ស្ងៀមស្ងាត់ / មិនសូវនិយាយ","រួសរាយរាក់ទាក់ / ចូលចិត្តសង្គម","អៀនខ្មាស","គួរសម","ឈ្លើយ / មិនគួរសម","មានរបៀបរៀបរយ","រញ៉េរញ៉ៃ","ចេះគិតគូរពីអ្នកដទៃ","អាត្មានិយម","ចិត្តល្អ","ចិត្តអាក្រក់ / មិនល្អ"],
+["ល្បីល្បាញ","ល្បី / ស្គាល់ទូទៅ","ទាន់សម័យ","ពេញនិយម / ទាន់សម័យ","រ៉ូមែនទិក / ផ្អែមល្ហែម","ស្ងប់ស្ងាត់","រស់រវើក / សកម្ម","មានលក្ខណៈអន្តរជាតិ","សាមញ្ញ / មិនប្រកាន់ខ្លួន","គួរឱ្យរំភើប","គួរឱ្យធុញ","ពេញនិយម"],
+["វេទិកាឡើងរថភ្លើង","ច្រកត្រួតពិនិត្យសំបុត្រ","ម៉ាស៊ីនលក់សំបុត្រ","ផែនទី / ផែនទីខ្សែរថភ្លើង","ចំណត","ស្ថានីយ៍","ជិះ / ប្រើខ្សែរថភ្លើង","ប្តូររថភ្លើង","ឆ្ពោះទៅ / មានទិសដៅទៅ","ឆ្ពោះទៅទិសខាងជើង","ឆ្ពោះទៅទិសខាងត្បូង","គោលដៅ / ទីកន្លែងទៅដល់"],
+["មតិ / យោបល់","យល់ស្រប","មិនយល់ស្រប","តាមគំនិតផ្ទាល់ខ្លួន","ប្រាកដណាស់ / ដាច់ខាត","សន្មត់ / គិតថា","រ៉ូមែនទិក / បង្ហាញសេចក្តីស្រឡាញ់","ឈ្លើយ / មិនគួរសម","ថ្លៃ","ទាន់សម័យ","គួរសម","គំនិត / យោបល់"],
+["ភាពយន្តបែបសកម្មភាព","ភាពយន្តកំប្លែង","ភាពយន្តរន្ធត់ / ភ័យខ្លាច","ភាពយន្តប្រឌិតវិទ្យាសាស្ត្រ","ជាគំនូរជីវចល","ភាពយន្តបែបខូវប៊យ","អ្នកដឹកនាំរឿង","តារាសម្តែងសំខាន់","អក្សររត់បកប្រែលើអេក្រង់","បញ្ចូលសំឡេងជាភាសាផ្សេង","អ្នករិះគន់ភាពយន្ត","ការវាយតម្លៃ / ការពិនិត្យភាពយន្ត"]
+];
 const D={"Time to Talk · Pre-Intermediate English · Group 4":"Time to Talk · ភាសាអង់គ្លេសកម្រិតមុនមធ្យម · ក្រុមទី ៤","Units":"មេរៀន","Visual Review":"ពិនិត្យឡើងវិញដោយរូបភាព",
 "Vocabulary & grammar in five steps: Comparisons · Places · Directions · Opinions · Movies. Tap a unit to begin, or press → to present.":"វាក្យសព្ទ និងវេយ្យាករណ៍ក្នុងប្រាំជំហាន៖ ការប្រៀបធៀប · ទីកន្លែង · ការបង្ហាញផ្លូវ · យោបល់ · ភាពយន្ត។ ចុចលើមេរៀនដើម្បីចាប់ផ្តើម ឬចុច → ដើម្បីបង្ហាញជាស្លាយ។",
 "Quick review · five skills":"ពិនិត្យរហ័ស · ជំនាញសំខាន់ ៥","11 Comparatives → 12 Superlatives → 13 Directions → 14 Opinions → 15 Movies":"11 ការប្រៀបធៀប → 12 កម្រិតខ្ពស់បំផុត → 13 ការបង្ហាញផ្លូវ → 14 យោបល់ → 15 ភាពយន្ត",
@@ -186,10 +211,11 @@ const GQ=[
 [["___ the Central Line to Baker Street.",["Take","Taking","Takes"],0],["It’s the ___ stop.",["third","three","threes"],0]],
 [["What do you think ___ eating meat?",["about","to","with"],0],["Which phrase shows you agree?",["Yes, definitely.","No, not at all.","I’m not so sure."],0]],
 [["Who was it ___ by?",["directed","director","direct"],0],["I prefer ___ films at home.",["watching","watch","to watched"],0]]];
-Object.assign(D,{"Mini quiz":"កម្រងសំណួរខ្លី","Question":"សំណួរ","What does":"តើ","mean?":"មានន័យថាអ្វី?","✓ Correct!":"✓ ត្រឹមត្រូវ!","✗ Not quite.":"✗ មិនទាន់ត្រឹមត្រូវ។","Next question":"សំណួរបន្ទាប់","See score":"មើលពិន្ទុ","Try again":"ព្យាយាមម្តងទៀត","Your score":"ពិន្ទុរបស់អ្នក","Excellent!":"អស្ចារ្យណាស់!","Good job!":"ពូកែណាស់!","Keep practicing!":"បន្តហាត់ទៀតណា!","Quiz score":"ពិន្ទុ Quiz","Total":"សរុប"});
+Object.assign(D,{"▦ Slides":"▦ ស្លាយ","▤ Notes":"▤ កំណត់ចំណាំ","◎ Pointer":"◎ ព្រួញចង្អុល","⛶ Fullscreen":"⛶ ពេញអេក្រង់","Slide Overview":"ទិដ្ឋភាពស្លាយ","Presenter Notes":"កំណត់ចំណាំអ្នកធ្វើបទបង្ហាញ","✕ Close":"✕ បិទ","Classroom mode":"របៀបបង្ហាញក្នុងថ្នាក់","✓ Classroom mode":"✓ របៀបបង្ហាញក្នុងថ្នាក់","Reveal answer":"បង្ហាញចម្លើយ","Mini quiz":"កម្រងសំណួរខ្លី","Question":"សំណួរ","What does":"តើ","mean?":"មានន័យថាអ្វី?","✓ Correct!":"✓ ត្រឹមត្រូវ!","✗ Not quite.":"✗ មិនទាន់ត្រឹមត្រូវ។","Next question":"សំណួរបន្ទាប់","See score":"មើលពិន្ទុ","Try again":"ព្យាយាមម្តងទៀត","Your score":"ពិន្ទុរបស់អ្នក","Excellent!":"អស្ចារ្យណាស់!","Good job!":"ពូកែណាស់!","Keep practicing!":"បន្តហាត់ទៀតណា!","Quiz score":"ពិន្ទុ Quiz","Total":"សរុប"});
 U.forEach(u=>{D[`Unit ${u.n} · Quiz`]=`មេរៀនទី ${u.n} · Quiz`;D[`Unit ${u.n}`]=`មេរៀន ${u.n}`});
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const QZ=[],SC=[null,null,null,null,null];
+let classroomMode=false;
 function build(i){const u=U[i];
  const vq=shuf(u.w).slice(0,3).map(w=>{const o=shuf([w[2],...shuf(u.w.filter(x=>x[2]!==w[2])).slice(0,3).map(x=>x[2])]);return{v:w[0],o,a:o.indexOf(w[2])}});
  const gq=GQ[i].map(q=>{const c=q[1][q[2]],o=shuf(q[1]);return{t:q[0],o,a:o.indexOf(c)}});
@@ -201,11 +227,15 @@ function quiz(i){const el=document.querySelector("#qz");if(!QZ[i])QZ[i]=build(i)
   document.querySelector("#qagain").onclick=()=>{QZ[i]=build(i);SC[i]=null;quiz(i)};tr();return}
  const q=z.qs[z.n],L=["A","B","C","D"];
  const head=q.v?`<span>What does</span> <b>“${esc(q.v)}”</b> <span>mean?</span>`:esc(q.t);
- el.innerHTML=`<div class="card qcard"><div class="lab"><span>Question</span> ${z.n+1} / ${z.qs.length}</div><div class="qq">${head}</div><div class="qo">${q.o.map((o,k)=>`<button class="qopt" data-k="${k}"><i>${L[k]}</i><span>${esc(o)}</span></button>`).join("")}</div><div class="qf" id="qf"></div></div>`;
- el.querySelectorAll(".qopt").forEach(b=>b.onclick=()=>{if(z.pk!==null)return;const k=+b.dataset.k;z.pk=k;const ok=k===q.a;if(ok)z.sc++;
-  el.querySelectorAll(".qopt").forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add("ok");else if(j===k)x.classList.add("bad")});
+ el.innerHTML=`<div class="card qcard"><div class="lab"><span>Question</span> ${z.n+1} / ${z.qs.length} <button class="btn" id="classroomToggle">${classroomMode?"✓ Classroom mode":"Classroom mode"}</button></div><div class="qq">${head}</div><div class="qo">${q.o.map((o,k)=>`<button class="qopt" data-k="${k}"><i>${L[k]}</i><span>${esc(o)}</span></button>`).join("")}</div><div class="qf" id="qf"></div></div>`;
+ const reveal=()=>{const ok=z.pk===q.a;if(ok)z.sc++;
+  el.querySelectorAll(".qopt").forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add("ok");else if(j===z.pk)x.classList.add("bad")});
   document.querySelector("#qf").innerHTML=`<b class="${ok?"okt":"badt"}">${ok?"✓ Correct!":"✗ Not quite."}</b><button class="btn pri" id="qn">${z.n+1>=z.qs.length?"See score":"Next question"}</button>`;
-  document.querySelector("#qn").onclick=()=>{z.n++;z.pk=null;quiz(i)};tr()});
+  document.querySelector("#qn").onclick=()=>{z.n++;z.pk=null;quiz(i)};tr()};
+ el.querySelectorAll(".qopt").forEach(b=>b.onclick=()=>{if(z.pk!==null)return;z.pk=+b.dataset.k;
+  if(classroomMode){b.classList.add("bad");el.querySelectorAll(".qopt").forEach(x=>x.disabled=true);document.querySelector("#qf").innerHTML=`<div class="quiz-pending">Answer selected. Reveal the correct answer when ready. <button class="btn pri" id="revealAnswer">Reveal answer</button></div>`;document.querySelector("#revealAnswer").onclick=reveal}
+  else reveal()});
+ const ct=document.querySelector("#classroomToggle");if(ct)ct.onclick=()=>{classroomMode=!classroomMode;quiz(i)};
  tr()}
 function scoreCard(){const d=SC.filter(x=>x!==null).length,t=SC.reduce((a,b)=>a+(b||0),0);
  return `<div class="card" style="margin-top:18px"><div class="lab">Quiz score</div><div class="scr">${U.map((u,i)=>`<div><span>Unit ${u.n}</span><b>${SC[i]===null?"—":SC[i]+" / 5"}</b></div>`).join("")}</div><div class="tot"><span>Total</span> <b>${d?t+" / "+d*5:"—"}</b></div></div>`}
@@ -227,7 +257,7 @@ function render(){
   const u=U[s.i];
   h=`<div class="fade"><div class="tag">Unit ${u.n} · I. Vocabulary</div><h2>${esc(u.t)}</h2><p class="lead">${esc(u.th)}</p>
   <div class="tools"><button class="btn" id="rev">Reveal all</button><button class="btn" id="hid">Hide all</button><button class="btn" id="shuf">Shuffle</button></div>
-  <div class="grid" id="cards">${u.w.map(w=>`<button class="flip"><i><div class="face"><b>${esc(w[0])}</b><em>${w[1]}</em></div><div class="face bk"><span>${esc(w[2])}</span></div></i></button>`).join("")}</div></div>`;
+  <div class="grid" id="cards">${u.w.map((w,j)=>`<button class="flip" type="button" aria-label="Translate ${esc(w[0])} into Khmer"><i><div class="face"><b>${esc(w[0])}</b><em>${w[1]}</em><small class="tap-hint">Click to translate · ចុចដើម្បីបកប្រែ</small></div><div class="face bk"><strong class="kh-word">${esc(WORD_KH[s.i][j])}</strong><span class="en-def">${esc(w[2])}</span></div></i></button>`).join("")}</div></div>`;
  }else if(s.k==="g"){
   const u=U[s.i],g=u.g;
   h=`<div class="fade"><div class="tag">Unit ${u.n} · II. Grammar</div><h2>${esc(g.h)}</h2>
@@ -259,7 +289,7 @@ function render(){
  $("#prev").disabled=cur===0;$("#next").disabled=cur===S.length-1;
  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",s.i!==undefined&&+b.dataset.i===s.i));
  try{history.replaceState(null,"","#"+hashFor(s))}catch(e){}
- window.scrollTo(0,0);tr();
+ window.scrollTo(0,0);if($("#notesPanel").classList.contains("open"))updateNotes();tr();
 }
 function go(i){cur=Math.max(0,Math.min(S.length-1,i));render()}
 $("#nav").innerHTML=U.map((u,i)=>`<button data-i="${i}">U${u.n}</button>`).join("");
@@ -275,6 +305,22 @@ const sp=$("#splash");
 if(sp){const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
  const end=()=>{sp.classList.add("out");setTimeout(()=>sp.remove(),900)};
  if(rm)sp.remove();else{window.__first=true;setTimeout(end,2000);sp.onclick=end}}
+
+// Presentation controls: fullscreen, notes, slide overview, pointer and shortcuts
+function slideLabel(s){if(s.k==="home")return "Opening / Unit overview";if(s.k==="end")return "Closing / Thank you";const u=U[s.i];return `Unit ${u.n} · ${s.k==="v"?"Vocabulary":s.k==="g"?"Grammar":"Quiz"}`}
+function notesFor(s){if(s.k==="home")return `<p>Welcome the audience and introduce Group 4's visual review of Time to Talk, Units 11–15.</p><ul><li>Briefly explain the five topics.</li><li>Invite the audience to follow the vocabulary, grammar and quiz sections.</li></ul>`;if(s.k==="end")return `<p>Thank the audience and invite questions.</p><ul><li>Introduce the group members.</li><li>Ask whether anyone has questions about Units 11–15.</li></ul>`;const u=U[s.i];if(s.k==="v")return `<p>Introduce the vocabulary for Unit ${u.n}: <b>${esc(u.t)}</b>.</p><ul><li>Ask the audience to read each word aloud.</li><li>Click a card to reveal its meaning.</li><li>Ask students to make a short example sentence.</li></ul>`;if(s.k==="g")return `<p>Explain <b>${esc(u.g.h)}</b>.</p><ul><li>Read the main rule and explain the pattern.</li><li>Walk through each formula.</li><li>Read the examples and check understanding.</li><li>Use the tip to clarify a common point.</li></ul>`;return `<p>Invite the audience to answer the Unit ${u.n} mini quiz.</p><ul><li>Let the audience choose an answer before revealing it.</li><li>Use Classroom mode to delay the correct answer.</li><li>Explain why the correct option works.</li></ul>`}
+function updateNotes(){const s=S[cur];$('#notesContent').innerHTML=`<div class="tag">${slideLabel(s)}</div>${notesFor(s)}<p class="tip">Presenter tip: use ← / → to move between slides. Press N to close these notes.</p>`}
+function openOverview(){const list=$('#overviewList');list.innerHTML=S.map((s,i)=>`<button class="overview-item ${i===cur?'current':''}" data-slide="${i}"><b>${String(i+1).padStart(2,'0')} · ${esc(slideLabel(s))}</b><small>${s.k==='v'?'Vocabulary cards':s.k==='g'?'Grammar and examples':s.k==='q'?'Interactive quiz':s.k==='home'?'Presentation opening':'Presentation closing'}</small></button>`).join('');$('#overviewPanel').classList.add('open');$('#overviewPanel').setAttribute('aria-hidden','false')}
+$('#overviewBtn').onclick=openOverview;$('#overviewList').onclick=e=>{const b=e.target.closest('[data-slide]');if(b){$('#overviewPanel').classList.remove('open');go(+b.dataset.slide)}};
+$('#notesBtn').onclick=()=>{updateNotes();$('#notesPanel').classList.toggle('open')};
+$('#pointerBtn').onclick=()=>{document.body.classList.toggle('pointer-on');$('#pointerBtn').classList.toggle('pri',document.body.classList.contains('pointer-on'))};
+document.addEventListener('mousemove',e=>{$('#laserPointer').style.left=e.clientX+'px';$('#laserPointer').style.top=e.clientY+'px'});
+$('#fullBtn').onclick=async()=>{try{if(!document.fullscreenElement){await document.documentElement.requestFullscreen();document.body.classList.add('presentation-mode')}else{await document.exitFullscreen()}}catch(e){document.body.classList.toggle('presentation-mode')}};
+document.addEventListener('fullscreenchange',()=>{document.body.classList.toggle('presentation-mode',!!document.fullscreenElement)});
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.close);el.classList.remove('open');el.setAttribute('aria-hidden','true')});
+$('#overviewPanel').addEventListener('click',e=>{if(e.target.id==='overviewPanel')e.target.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select'))return;const k=e.key.toLowerCase();if(k==='f'){e.preventDefault();$('#fullBtn').click()}else if(k==='o'){e.preventDefault();$('#overviewPanel').classList.contains('open')?$('#overviewPanel').classList.remove('open'):openOverview()}else if(k==='n'){e.preventDefault();$('#notesBtn').click()}else if(k==='p'){e.preventDefault();$('#pointerBtn').click()}else if(k===' '){e.preventDefault();go(cur+1)}else if(k==='escape'){document.body.classList.remove('pointer-on');$('#notesPanel').classList.remove('open');$('#overviewPanel').classList.remove('open')}});
+
 render();
 </script>
 </body>
