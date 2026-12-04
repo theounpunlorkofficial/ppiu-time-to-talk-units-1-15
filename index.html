@@ -132,6 +132,21 @@ body.presentation-mode header{position:fixed;top:12px;right:12px;left:auto;paddi
 body.presentation-mode .fade h1{font-size:clamp(48px,8vw,100px)}body.presentation-mode .fade h2{font-size:clamp(34px,5vw,58px)}body.presentation-mode .face b{font-size:clamp(22px,2vw,30px)}
 #classroomToggle{margin-left:4px}.quiz-pending{margin-top:14px;padding:12px;background:var(--surf2);border-radius:10px}
 @media(max-width:760px){header{flex-wrap:wrap;padding:8px}.header-extra{display:none}.notes-panel{top:10px;bottom:75px}.overlay{padding:10px}.dialog{padding:14px}}
+
+/* Mobile unit navigation: visible chevrons make horizontal scrolling discoverable */
+.unit-nav-wrap{display:flex;align-items:center;gap:5px;min-width:0}
+.unit-scroll-arrow{display:none;flex:0 0 30px;height:34px;border:1px solid var(--cy);border-radius:8px;background:var(--surf2);color:var(--cy);font-size:24px;line-height:1;cursor:pointer;align-items:center;justify-content:center;box-shadow:0 2px 8px var(--glow)}
+.unit-scroll-arrow:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+nav.units{scrollbar-width:thin;scrollbar-color:var(--cy) transparent;scroll-behavior:smooth;overscroll-behavior-x:contain}
+@media(max-width:760px){
+ header{gap:8px}
+ header .sp{display:none}
+ .unit-nav-wrap{order:3;flex:1 1 100%;width:100%;max-width:100%}
+ nav.units{flex:1 1 auto;min-width:0;overflow-x:auto;white-space:nowrap;padding:2px 1px 6px}
+ .unit-scroll-arrow{display:flex}
+ nav.units button{flex:0 0 auto}
+}
+
 @media print{header,.foot,#bar,#splash,.tools,.overlay,.notes-panel{display:none!important}body{background:white;color:black}main{max-width:none}}
 
 
@@ -151,6 +166,20 @@ body.presentation-mode .fade h1{font-size:clamp(48px,8vw,100px)}body.presentatio
 .cover-badge strong{font-size:clamp(82px,12vw,124px);line-height:1.05;color:#f3f6ff;letter-spacing:-.06em}
 .cover-badge b{color:#43ddcb;letter-spacing:.18em;font-size:13px}
 .cover-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+
+/* Theme-aware opening cover: keep the Time to Talk panel in sync with the site theme */
+:root{--cover-bg:#f8fbff;--cover-panel:#edf3fc;--cover-title:#14213d;--cover-sub:#536580;--cover-rule:#cbd6e7;--cover-muted:#536580;--cover-badge:#e4ecf8;--cover-badge-text:#14213d;--cover-member:rgba(20,33,61,.055);--cover-member-line:rgba(20,33,61,.13)}
+:root[data-theme="dark"]{--cover-bg:#101b2a;--cover-panel:#19283d;--cover-title:#eef4ff;--cover-sub:#aabbd0;--cover-rule:#42536a;--cover-muted:#cbd6e5;--cover-badge:#22334c;--cover-badge-text:#f3f6ff;--cover-member:rgba(255,255,255,.055);--cover-member-line:rgba(255,255,255,.11)}
+.cover-hero{background-color:var(--cover-bg);background-image:radial-gradient(ellipse at 90% 10%,rgba(36,188,219,.13),transparent 48%);border-color:var(--ln);color:var(--cover-title);transition:background-color .25s,color .25s,border-color .25s}
+.cover-title span{color:var(--cover-title)}
+.cover-sub{color:var(--cover-sub)}
+.cover-rule{background:linear-gradient(90deg,var(--cover-rule),transparent)}
+.cover-members span{background:var(--cover-member);border-color:var(--cover-member-line);color:var(--cover-muted)}
+.cover-badge{background:var(--cover-badge);border-color:var(--cover-member-line)}
+.cover-badge strong{color:var(--cover-badge-text)}
+.cover-badge small,.cover-badge b,.cover-kicker,.cover-group{color:var(--cy)}
+.cover-teacher{color:var(--go)}
+
 .audio-btn{position:absolute;right:9px;top:9px;z-index:3;border:1px solid var(--ln);border-radius:999px;background:var(--surf2);color:var(--cy);width:34px;height:34px;cursor:pointer;font-size:16px}
 .vocab-wrap{position:relative;min-width:0}.flip{position:relative;width:100%}.flip .face{padding:36px 10px 10px}
 .practice-panel{position:fixed;inset:0;z-index:80;background:rgba(3,8,18,.82);display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(8px)}
@@ -168,7 +197,11 @@ body.presentation-mode .fade h1{font-size:clamp(48px,8vw,100px)}body.presentatio
 <img class="hex logo-img" alt="PPIU logo">
 <span><b>PPIU</b><small>Phnom Penh International University</small></span></a>
 <div class="sp"></div>
-<nav class="units" id="nav"></nav>
+<div class="unit-nav-wrap" aria-label="Unit navigation">
+<button class="unit-scroll-arrow" id="unitScrollLeft" type="button" aria-label="Scroll to previous units" title="Previous units">‹</button>
+<nav class="units" id="nav" aria-label="Choose a unit"></nav>
+<button class="unit-scroll-arrow" id="unitScrollRight" type="button" aria-label="Scroll to more units" title="More units">›</button>
+</div>
 <button class="btn" id="overviewBtn" title="Slide overview (O)">▦ Slides</button><button class="btn" id="notesBtn" title="Presenter notes (N)">▤ Notes</button><button class="btn" id="pointerBtn" title="Laser pointer (P)">◎ Pointer</button><button class="btn" id="fullBtn" title="Fullscreen (F)">⛶ Fullscreen</button><button class="btn" id="lang" title="Language">EN | ខ្មែរ</button>
 <button class="btn" id="theme" title="Theme">◐</button>
 </header>
@@ -370,6 +403,9 @@ $('#practiceClose').onclick=()=>$('#practicePanel').classList.remove('open');$('
 function go(i){cur=Math.max(0,Math.min(S.length-1,i));render()}
 $("#nav").innerHTML=U.map((u,i)=>`<button data-i="${i}">U${u.n}</button>`).join("");
 $("#nav").onclick=e=>{const b=e.target.closest("button");if(b)go(1+ +b.dataset.i*3)};
+const unitNav=$("#nav");
+$("#unitScrollLeft").onclick=()=>unitNav.scrollBy({left:-Math.max(180,unitNav.clientWidth*.72),behavior:"smooth"});
+$("#unitScrollRight").onclick=()=>unitNav.scrollBy({left:Math.max(180,unitNav.clientWidth*.72),behavior:"smooth"});
 $("#prev").onclick=()=>go(cur-1);$("#next").onclick=()=>go(cur+1);
 $("#homeLink").onclick=e=>{e.preventDefault();go(0)};
 document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="PageDown")go(cur+1);if(e.key==="ArrowLeft"||e.key==="PageUp")go(cur-1)});
