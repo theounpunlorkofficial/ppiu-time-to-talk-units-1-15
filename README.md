@@ -4,14 +4,14 @@ Static website (single `index.html`) — vocabulary cards, grammar, quizzes, EN/
 No build step. Works on GitHub Pages as-is.
 
 ## Deploy to GitHub Pages
-1. Create a new empty repo on GitHub (e.g. `ppiu-units-11-15`).
+1. Create a new empty repo on GitHub (e.g. `ppiu-time-to-talk-units-1-15`).
 2. In this folder:
    ```
    git init
    git add .
-   git commit -m "PPIU Units 11-15 site"
+   git commit -m "PPIU Units 1-15 site"
    git branch -M main
-   git remote add origin https://github.com/<your-username>/ppiu-units-11-15.git
+   git remote add origin https://github.com/<your-username>/ppiu-time-to-talk-units-1-15.git
    git push -u origin main
    ```
 3. GitHub → repo **Settings → Pages → Build and deployment**: Source = *Deploy from a branch*, Branch = `main`, Folder = `/ (root)` → Save.
