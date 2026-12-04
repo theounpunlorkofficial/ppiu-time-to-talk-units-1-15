@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com 'sha256-XViISHWucIqbcLjYigISLo1kQ4LYyc/IdyMUy6KzBac='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <title>PPIU · Time to Talk · Units 1–15</title>
 <meta name="description" content="Group 4 visual review of Time to Talk Units 1–15 (vocabulary, grammar and quizzes) — Phnom Penh International University.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%93%3C/text%3E%3C/svg%3E">
@@ -360,7 +362,7 @@ const GROUP={lead:"Theoun Punlork",m:["Theoun Punlork","Tang Baoan","Soth Sethni
 // steps: home, (vocab, grammar) x5, end
 const S=[{k:"home"}];U.forEach((u,i)=>{S.push({k:"v",i});S.push({k:"g",i});S.push({k:"q",i})});S.push({k:"end"});
 let cur=0;const $=s=>document.querySelector(s),app=$("#app");
-const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const esc=s=>String(s).replace(/[&<>"\']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "\'":"&#39;"}[c]));
 function hashFor(s){return s.k==="home"?"home":s.k==="end"?"thanks":`unit-${U[s.i].n}-${s.k==="v"?"vocab":s.k==="g"?"grammar":"quiz"}`}
 function render(push){
  const s=S[cur];let h="";
