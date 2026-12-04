@@ -34,3 +34,11 @@ The presentation also includes Classroom Quiz Mode, which lets the presenter rev
 - The opening “Time to Talk” cover now follows the selected light/dark theme.
 - On mobile screens, the unit navigation includes visible left/right arrows so users can discover and scroll to all Units 1–15.
 - The selected unit scrolls into view automatically on smaller screens.
+
+## Bug-fix update
+- Fixed: Khmer closing slide said Units 11–15 (now 1–15); grammar "Note:" sentences are now translated in Khmer; Unit 14 example notes were swapped.
+- Fixed: vocabulary card text no longer clipped; mobile header is compact and scrolls away instead of covering ~30% of the screen.
+- Fixed: Space no longer hijacks focused buttons; Ctrl/Cmd/Alt shortcuts (Ctrl+F, Ctrl+P, Alt+←/→) work normally; arrows/Space ignored while a popup is open; Esc closes Vocabulary Practice.
+- Fixed: browser Back/Forward and editing the `#unit-N-…` hash now change slides.
+- Fixed: Classroom quiz keeps the selected answer and score when you leave and return or toggle the mode.
+- Fixed: panels keep `aria-hidden` in sync when opened and closed.

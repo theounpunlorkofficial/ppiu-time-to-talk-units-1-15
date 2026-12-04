@@ -7,6 +7,7 @@
 <meta name="description" content="Group 4 visual review of Time to Talk Units 1–15 (vocabulary, grammar and quizzes) — Phnom Penh International University.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%93%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f7f9fc;--surf:#ffffff;--surf2:#eef3fb;--tx:#14213d;--mut:#5b6b88;--cy:#2a3a8c;--go:#a87a12;--rd:#d71920;--ln:#e2e8f3;--glow:rgba(42,58,140,.10);
@@ -187,6 +188,18 @@ nav.units{scrollbar-width:thin;scrollbar-color:var(--cy) transparent;scroll-beha
 .practice-question{font-size:clamp(24px,4vw,34px);font-weight:700;margin:18px 0}.practice-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.practice-choice{font:inherit;padding:13px;border:1px solid var(--ln);border-radius:12px;background:var(--surf2);color:var(--tx);cursor:pointer;text-align:left}.practice-choice.correct{border-color:#1fa971;background:rgba(31,169,113,.15)}.practice-choice.wrong{border-color:#e5484d;background:rgba(229,72,77,.12)}.practice-feedback{min-height:28px;margin:14px 0;color:var(--cy);font-weight:700}
 @media(max-width:760px){.cover-hero{grid-template-columns:1fr;min-height:auto}.cover-badge{min-height:190px}.cover-badge strong{font-size:76px}.practice-choices{grid-template-columns:1fr}}
 
+.vocab-wrap{display:flex}
+.flip{height:auto;min-height:118px;display:flex}
+.flip i{display:grid;flex:1;height:auto;min-height:118px}
+.flip .face{position:relative;inset:auto;grid-area:1/1}
+@media(max-width:760px){
+ header{position:static;padding:6px 8px;gap:6px}
+ header .logo small{display:none}
+ .hex{width:34px;height:34px}
+ header .btn{padding:5px 9px;font-size:12px}
+ .unit-nav-wrap{margin-top:2px}
+ #bar{z-index:30}
+}
 </style>
 </head>
 <body>
@@ -239,7 +252,7 @@ w:[["platform","noun","area beside the train tracks"],["ticket barrier","noun","
 g:{h:"Imperatives & direction questions",r:"Use the base form of the verb to give instructions. “It’s on…” identifies a line, “It’s the … stop” gives a position, “bound for” shows direction.",f:["Take / Change + line","It’s on + the + line","It’s the + ordinal + stop","What’s the best way to get to…?"],e:["Take the Central Line to Baker Street.","Change at Green Park Station."],tip:"Ask for help: “How do I get to Hyde Park Corner?” / “Does this train go to…?”",forms:{positive:["Take + the + line + to + destination.","Change at + station.","Go straight / Turn left / Turn right."],negative:["Do not / Don’t + base verb + ...","Don’t change at this station."],question:["How do I get to + place?","Does this train go to + place?","Which line should I take?" ]},exampleNotes:["Take is an imperative: use the base verb to give an instruction.","Change at tells the listener where to switch trains."]}},
 {n:14,t:"Opinions",th:"Asking what people think, giving your view, agreeing and disagreeing politely.",icon:"💬",
 w:[["opinion","noun","what someone thinks"],["agree","verb","have the same view"],["disagree","verb","have a different view"],["personally","adv","used to introduce your own view"],["definitely","adv","certainly; without doubt"],["suppose","verb","think or believe"],["romantic","adj","showing love or affection"],["rude","adj","not polite"],["expensive","adj","costing a lot"],["fashionable","adj","popular in style"],["polite","adj","showing good manners"],["idea","noun","a thought or suggestion"]],
-g:{h:"Opinion question patterns",r:"For open questions use a what/how phrase + noun or -ing form. Use “think about” for opinions and “think that” before a full clause. Yes/No questions can begin “Do you agree…?”",f:["What’s your opinion on + noun?","How do you feel about + noun / -ing?","I think (that) + clause","In my opinion, + clause"],e:["What do you think about eating meat?","In my opinion, school uniforms are a good idea."],tip:"Agree: “Yes, definitely.” / “I suppose so.”   Disagree: “I’m not so sure.” / “No, not at all.”",forms:{positive:["I think (that) + subject + verb ...","In my opinion, + subject + verb ...","I agree (with + person / idea)."],negative:["I don’t think (that) + subject + verb ...","I disagree (with + person / idea)."],question:["What do you think about + noun / verb-ing?","How do you feel about + noun / verb-ing?","Do you agree with + person / idea?" ]},exampleNotes:["Think that introduces a complete idea or clause.","Use verb-ing after about when you describe an activity."]}},
+g:{h:"Opinion question patterns",r:"For open questions use a what/how phrase + noun or -ing form. Use “think about” for opinions and “think that” before a full clause. Yes/No questions can begin “Do you agree…?”",f:["What’s your opinion on + noun?","How do you feel about + noun / -ing?","I think (that) + clause","In my opinion, + clause"],e:["What do you think about eating meat?","In my opinion, school uniforms are a good idea."],tip:"Agree: “Yes, definitely.” / “I suppose so.”   Disagree: “I’m not so sure.” / “No, not at all.”",forms:{positive:["I think (that) + subject + verb ...","In my opinion, + subject + verb ...","I agree (with + person / idea)."],negative:["I don’t think (that) + subject + verb ...","I disagree (with + person / idea)."],question:["What do you think about + noun / verb-ing?","How do you feel about + noun / verb-ing?","Do you agree with + person / idea?" ]},exampleNotes:["Use verb-ing after about when you describe an activity.","In my opinion gives your own view; a complete sentence follows it."]}},
 {n:15,t:"Movie night",th:"Talking about films, cinema experiences and planning a movie night.",icon:"🎬",
 w:[["action","noun","film genre with exciting events"],["comedy","noun","film intended to make people laugh"],["horror","noun","film designed to frighten"],["science fiction","noun","film about imagined science or futures"],["animated","adj","made from drawings or computer images"],["western","noun","film about the American Old West"],["director","noun","person who guides the film-making"],["star","noun","main actor or actress"],["subtitles","noun","on-screen words showing dialogue"],["dubbed","adj","voices replaced in another language"],["film critic","noun","person who evaluates films"],["review","noun","article giving an opinion of a film"]],
 g:{h:"Talking about films",r:"Unit 15 focuses on film vocabulary and discussion prompts rather than one named grammar rule. These patterns help you describe a film and ask about preferences.",f:["What kind of film is it?","Who was it directed by?","I prefer + noun / verb-ing","I like / don’t like + noun / verb-ing"],e:["I prefer watching films at home.","Was it dubbed or did it have subtitles?"],tip:"Speaking support: “The film was directed by…” / “The story was exciting.”",forms:{positive:["Subject + be + adjective.","Subject + prefer(s) + noun / verb-ing.","The film was directed by + person."],negative:["Subject + do / does not + like + noun / verb-ing.","Subject + do / does not + prefer + noun / verb-ing."],question:["What kind of film is it?","Who was it directed by?","Do you like + noun / verb-ing?" ]},exampleNotes:["Prefer is followed by a noun or an -ing form when talking about activities.","Was it dubbed? asks about the film’s language version."]}}
@@ -284,7 +297,7 @@ const D={"Time to Talk · Pre-Intermediate English · Group 4":"Time to Talk · 
 "Quick review · five skills":"ពិនិត្យរហ័ស · ជំនាញសំខាន់ ៥","11 Comparatives → 12 Superlatives → 13 Directions → 14 Opinions → 15 Movies":"11 ការប្រៀបធៀប → 12 កម្រិតខ្ពស់បំផុត → 13 ការបង្ហាញផ្លូវ → 14 យោបល់ → 15 ភាពយន្ត",
 "Study tip: learn the word + part of speech + one example sentence.":"គន្លឹះសិក្សា៖ រៀនពាក្យ + ប្រភេទពាក្យ + ប្រយោគគំរូមួយ។","Reveal all":"បង្ហាញទាំងអស់","Hide all":"លាក់ទាំងអស់","Shuffle":"លាយ",
 "Main rule":"ច្បាប់សំខាន់","Formula / pattern":"រូបមន្ត / រចនាបថ","Examples":"ឧទាហរណ៍","Core formula / pattern":"រូបមន្តស្នូល / រចនាបថ","Examples with notes":"ឧទាហរណ៍ និងកំណត់សម្គាល់","Note:":"ចំណាំ៖","Grammar forms · Positive / Negative / Questions":"ទម្រង់វេយ្យាករណ៍ · ប្រយោគវិជ្ជមាន / អវិជ្ជមាន / សំណួរ","Positive (+)":"ប្រយោគវិជ្ជមាន (+)","Negative (−)":"ប្រយោគអវិជ្ជមាន (−)","Questions (?)":"ប្រយោគសំណួរ (?)","Thank":"សូមអរគុណ","you!":"ដែលបានស្តាប់!",
-"Scan to open":"ស្កែនដើម្បីបើក","Scan to open this website":"ស្កែនដើម្បីបើកគេហទំព័រនេះ","Group presentation · Units 1–15":"បទបង្ហាញក្រុម · មេរៀន 11–15","Group 4 · Time to Talk · Phnom Penh International University":"ក្រុមទី ៤ · Time to Talk · សាកលវិទ្យាល័យអន្តរជាតិភ្នំពេញ","★ Leader: Theoun Punlork":"★ ប្រធានក្រុម៖ Theoun Punlork","Phnom Penh International University":"សាកលវិទ្យាល័យអន្តរជាតិភ្នំពេញ","← Prev":"← ថយក្រោយ","Next →":"បន្ទាប់ →"};
+"Scan to open":"ស្កែនដើម្បីបើក","Scan to open this website":"ស្កែនដើម្បីបើកគេហទំព័រនេះ","Group presentation · Units 1–15":"បទបង្ហាញក្រុម · មេរៀន 1–15","Group 4 · Time to Talk · Phnom Penh International University":"ក្រុមទី ៤ · Time to Talk · សាកលវិទ្យាល័យអន្តរជាតិភ្នំពេញ","★ Leader: Theoun Punlork":"★ ប្រធានក្រុម៖ Theoun Punlork","Phnom Penh International University":"សាកលវិទ្យាល័យអន្តរជាតិភ្នំពេញ","← Prev":"← ថយក្រោយ","Next →":"បន្ទាប់ →"};
 U.forEach((u,i)=>{const k=KH[i];D[u.th]=k.th;D[u.g.h]=k.h;D[u.g.r]=k.r;D[u.g.tip]=k.tip;u.w.forEach((w,j)=>D[w[2]]=k.w[j]);D[`Unit ${u.n} · I. Vocabulary`]=`មេរៀនទី ${u.n} · I. វាក្យសព្ទ`;D[`Unit ${u.n} · II. Grammar`]=`មេរៀនទី ${u.n} · II. វេយ្យាករណ៍`});
 const orig=new WeakMap();
 function tr(){document.documentElement.lang=lang==="kh"?"km":"en";
@@ -312,6 +325,7 @@ const GQ=[
 [["Who was it ___ by?",["directed","director","direct"],0],["I prefer ___ films at home.",["watching","watch","to watched"],0]]];
 Object.assign(D,{"Presentation overview · fifteen units":"ទិដ្ឋភាពទូទៅនៃបទបង្ហាញ · មេរៀន ១៥","1 Likes → 2 Past simple → 3 Frequency → 4 Family → 5 Objects → 6 Passive → 7 Requests → 8 Present perfect → 9 First conditional → 10 Café → 11 Comparatives → 12 Superlatives → 13 Directions → 14 Opinions → 15 Movies":"1 ចូលចិត្ត → 2 អតីតកាលសាមញ្ញ → 3 ភាពញឹកញាប់ → 4 គ្រួសារ → 5 វត្ថុ → 6 ប្រយោគអកម្ម → 7 សំណើសុភាព → 8 Present perfect → 9 លក្ខខណ្ឌទី ១ → 10 ហាងកាហ្វេ → 11 ប្រៀបធៀប → 12 កម្រិតខ្ពស់បំផុត → 13 បង្ហាញផ្លូវ → 14 យោបល់ → 15 ភាពយន្ត"});
 Object.assign(D,{"▦ Slides":"▦ ស្លាយ","▤ Notes":"▤ កំណត់ចំណាំ","◎ Pointer":"◎ ព្រួញចង្អុល","⛶ Fullscreen":"⛶ ពេញអេក្រង់","Slide Overview":"ទិដ្ឋភាពស្លាយ","Presenter Notes":"កំណត់ចំណាំអ្នកធ្វើបទបង្ហាញ","✕ Close":"✕ បិទ","Classroom mode":"របៀបបង្ហាញក្នុងថ្នាក់","✓ Classroom mode":"✓ របៀបបង្ហាញក្នុងថ្នាក់","Reveal answer":"បង្ហាញចម្លើយ","Mini quiz":"កម្រងសំណួរខ្លី","Question":"សំណួរ","What does":"តើ","mean?":"មានន័យថាអ្វី?","✓ Correct!":"✓ ត្រឹមត្រូវ!","✗ Not quite.":"✗ មិនទាន់ត្រឹមត្រូវ។","Next question":"សំណួរបន្ទាប់","See score":"មើលពិន្ទុ","Try again":"ព្យាយាមម្តងទៀត","Your score":"ពិន្ទុរបស់អ្នក","Excellent!":"អស្ចារ្យណាស់!","Good job!":"ពូកែណាស់!","Keep practicing!":"បន្តហាត់ទៀតណា!","Quiz score":"ពិន្ទុ Quiz","Total":"សរុប"});
+Object.assign(D,{"Really makes hate stronger; going is the -ing form after hate.": "Really ធ្វើឱ្យ hate ខ្លាំងឡើង; going ជាទម្រង់ -ing ដែលតាមពីក្រោយ hate។", "Not really makes the dislike weaker; into is followed by a noun or an -ing form.": "Not really ធ្វើឱ្យការមិនចូលចិត្តស្រាលជាងមុន; into តាមពីក្រោយដោយនាម ឬទម្រង់ -ing។", "Went is the irregular past form of go.": "Went ជាទម្រង់អតីតកាលមិនទៀងទាត់របស់ go។", "After did, use the base form go, not went.": "បន្ទាប់ពី did ត្រូវប្រើកិរិយាសព្ទទម្រង់ដើម go មិនមែន went ទេ។", "Always goes after am / is / are (be).": "Always ដាក់ពីក្រោយ am / is / are (be)។", "Almost always goes before the main verb have.": "Almost always ដាក់ពីមុខកិរិយាសព្ទសំខាន់ have។", "Almost everyone means very close to all, but not exactly all.": "Almost everyone មានន័យថាជិតទាំងអស់ ប៉ុន្តែមិនមែនទាំងអស់ពិតប្រាកដទេ។", "Get on with describes a good relationship with colleagues.": "Get on with ពិពណ៌នាទំនាក់ទំនងល្អជាមួយមិត្តរួមការងារ។", "Take after compares you with a family member.": "Take after ប្រៀបធៀបអ្នកជាមួយសមាជិកគ្រួសារ។", "Made of is followed by the material.": "Made of តាមពីក្រោយដោយសម្ភារៈ។", "Where did you get it? asks about the place where you obtained something.": "Where did you get it? សួរអំពីកន្លែងដែលអ្នកទទួលបានវត្ថុណាមួយ។", "Was made is past simple passive: be (was) + past participle (made).": "Was made ជា past simple passive៖ be (was) + past participle (made)។", "By Michelangelo tells us who made David.": "By Michelangelo ប្រាប់យើងថានរណាបានបង្កើត David។", "Can you + base form is a polite request.": "Can you + កិរិយាសព្ទទម្រង់ដើម ជាសំណើដោយសុភាព។", "Would you mind is followed by an -ing form.": "Would you mind តាមពីក្រោយដោយទម្រង់ -ing។", "A refusal usually has an apology and a reason.": "ការបដិសេធជាធម្មតាមានការសុំទោស និងមូលហេតុ។", "Lost is the past participle of lose; the result is that you look thinner now.": "Lost ជា past participle របស់ lose; លទ្ធផលគឺឥឡូវនេះអ្នកមើលទៅស្គមជាងមុន។", "Dyed is the past participle of dye; the result is a different hair colour now.": "Dyed ជា past participle របស់ dye; លទ្ធផលគឺឥឡូវនេះសក់មានពណ៌ផ្សេង។", "The if-part uses present simple (order), not will.": "ផ្នែក if ប្រើ present simple (order) មិនមែន will ទេ។", "Might shows a result that is possible but not certain.": "Might បង្ហាញលទ្ធផលដែលអាចកើតឡើង ប៉ុន្តែមិនប្រាកដទេ។", "Atmosphere is the feeling of a place; nice describes it.": "Atmosphere ជាអារម្មណ៍នៃកន្លែងមួយ; nice ពិពណ៌នាវា។", "Location is where the café is; great describes it.": "Location គឺជាកន្លែងដែលហាងកាហ្វេស្ថិតនៅ; great ពិពណ៌នាវា។", "Use more + adjective for longer adjectives such as talkative.": "ប្រើ more + គុណនាម សម្រាប់គុណនាមវែងៗដូចជា talkative។", "Kind is short, so add -er: kind → kinder.": "Kind ខ្លី ដូច្នេះបន្ថែម -er៖ kind → kinder។", "Largest is the superlative form of large; use the before it.": "Largest ជាទម្រង់កម្រិតខ្ពស់បំផុតរបស់ large; ប្រើ the ពីមុខវា។", "Most romantic is used because romantic is a longer adjective.": "ប្រើ Most romantic ព្រោះ romantic ជាគុណនាមវែង។", "Take is an imperative: use the base verb to give an instruction.": "Take ជាប្រយោគបញ្ជា៖ ប្រើកិរិយាសព្ទទម្រង់ដើមដើម្បីផ្តល់ការណែនាំ។", "Change at tells the listener where to switch trains.": "Change at ប្រាប់អ្នកស្តាប់ថាត្រូវប្តូររថភ្លើងនៅទីណា។", "Use verb-ing after about when you describe an activity.": "ប្រើ verb-ing ពីក្រោយ about ពេលអ្នកពិពណ៌នាសកម្មភាពមួយ។", "In my opinion gives your own view; a complete sentence follows it.": "In my opinion ប្រាប់មតិផ្ទាល់ខ្លួនរបស់អ្នក; តាមពីក្រោយដោយប្រយោគពេញលេញ។", "Prefer is followed by a noun or an -ing form when talking about activities.": "Prefer តាមពីក្រោយដោយនាម ឬទម្រង់ -ing ពេលនិយាយអំពីសកម្មភាព។", "Was it dubbed? asks about the film’s language version.": "Was it dubbed? សួរអំពីកំណែភាសារបស់ភាពយន្ត។"});
 U.forEach(u=>{D[`Unit ${u.n} · Quiz`]=`មេរៀនទី ${u.n} · Quiz`;D[`Unit ${u.n}`]=`មេរៀន ${u.n}`});
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const QZ=[],SC=U.map(()=>null);
@@ -319,23 +333,26 @@ let classroomMode=false;
 function build(i){const u=U[i];
  const vq=shuf(u.w).slice(0,3).map(w=>{const o=shuf([w[2],...shuf(u.w.filter(x=>x[2]!==w[2])).slice(0,3).map(x=>x[2])]);return{v:w[0],o,a:o.indexOf(w[2])}});
  const gq=GQ[i].map(q=>{const c=q[1][q[2]],o=shuf(q[1]);return{t:q[0],o,a:o.indexOf(c)}});
- return{qs:shuf([...vq,...gq]),n:0,sc:0,pk:null}}
+ return{qs:shuf([...vq,...gq]),n:0,sc:0,pk:null,done:false}}
 function quiz(i){const el=document.querySelector("#qz");if(!QZ[i])QZ[i]=build(i);const z=QZ[i];
- if(z.pk!==null&&z.n<z.qs.length){z.n++;z.pk=null}
  if(z.n>=z.qs.length){SC[i]=z.sc;const m=z.sc>=4?"Excellent!":z.sc>=3?"Good job!":"Keep practicing!";
   el.innerHTML=`<div class="card qres"><div class="lab">Your score</div><div class="big">${z.sc} / ${z.qs.length}</div><p>${m}</p><button class="btn" id="qagain">Try again</button></div>`;
   document.querySelector("#qagain").onclick=()=>{QZ[i]=build(i);SC[i]=null;quiz(i)};tr();return}
  const q=z.qs[z.n],L=["A","B","C","D"];
  const head=q.v?`<span>What does</span> <b>“${esc(q.v)}”</b> <span>mean?</span>`:esc(q.t);
  el.innerHTML=`<div class="card qcard"><div class="lab"><span>Question</span> ${z.n+1} / ${z.qs.length} <button class="btn" id="classroomToggle">${classroomMode?"✓ Classroom mode":"Classroom mode"}</button></div><div class="qq">${head}</div><div class="qo">${q.o.map((o,k)=>`<button class="qopt" data-k="${k}"><i>${L[k]}</i><span>${esc(o)}</span></button>`).join("")}</div><div class="qf" id="qf"></div></div>`;
- const reveal=()=>{const ok=z.pk===q.a;if(ok)z.sc++;
-  el.querySelectorAll(".qopt").forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add("ok");else if(j===z.pk)x.classList.add("bad")});
+ const opts=()=>el.querySelectorAll(".qopt");
+ const reveal=()=>{const ok=z.pk===q.a;if(!z.done){if(ok)z.sc++;z.done=true}
+  opts().forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add("ok");else if(j===z.pk)x.classList.add("bad")});
   document.querySelector("#qf").innerHTML=`<b class="${ok?"okt":"badt"}">${ok?"✓ Correct!":"✗ Not quite."}</b><button class="btn pri" id="qn">${z.n+1>=z.qs.length?"See score":"Next question"}</button>`;
-  document.querySelector("#qn").onclick=()=>{z.n++;z.pk=null;quiz(i)};tr()};
- el.querySelectorAll(".qopt").forEach(b=>b.onclick=()=>{if(z.pk!==null)return;z.pk=+b.dataset.k;
-  if(classroomMode){b.classList.add("bad");el.querySelectorAll(".qopt").forEach(x=>x.disabled=true);document.querySelector("#qf").innerHTML=`<div class="quiz-pending">Answer selected. Reveal the correct answer when ready. <button class="btn pri" id="revealAnswer">Reveal answer</button></div>`;document.querySelector("#revealAnswer").onclick=reveal}
-  else reveal()});
+  document.querySelector("#qn").onclick=()=>{z.n++;z.pk=null;z.done=false;quiz(i)};tr()};
+ const pending=()=>{opts().forEach((x,j)=>{x.disabled=true;if(j===z.pk)x.classList.add("bad")});
+  document.querySelector("#qf").innerHTML=`<div class="quiz-pending">Answer selected. Reveal the correct answer when ready. <button class="btn pri" id="revealAnswer">Reveal answer</button></div>`;
+  document.querySelector("#revealAnswer").onclick=reveal;tr()};
+ opts().forEach(b=>b.onclick=()=>{if(z.pk!==null)return;z.pk=+b.dataset.k;if(classroomMode)pending();else reveal()});
  const ct=document.querySelector("#classroomToggle");if(ct)ct.onclick=()=>{classroomMode=!classroomMode;quiz(i)};
+ /* restore state if the slide is re-rendered (language/mode change, leaving and coming back) */
+ if(z.pk!==null){if(z.done||!classroomMode)reveal();else pending()}
  tr()}
 function scoreCard(){const d=SC.filter(x=>x!==null).length,t=SC.reduce((a,b)=>a+(b||0),0);
  return `<div class="card" style="margin-top:18px"><div class="lab">Quiz score</div><div class="scr">${U.map((u,i)=>`<div><span>Unit ${u.n}</span><b>${SC[i]===null?"—":SC[i]+" / 5"}</b></div>`).join("")}</div><div class="tot"><span>Total</span> <b>${d?t+" / "+d*5:"—"}</b></div></div>`}
@@ -345,7 +362,7 @@ const S=[{k:"home"}];U.forEach((u,i)=>{S.push({k:"v",i});S.push({k:"g",i});S.pus
 let cur=0;const $=s=>document.querySelector(s),app=$("#app");
 const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 function hashFor(s){return s.k==="home"?"home":s.k==="end"?"thanks":`unit-${U[s.i].n}-${s.k==="v"?"vocab":s.k==="g"?"grammar":"quiz"}`}
-function render(){
+function render(push){
  const s=S[cur];let h="";
  if(s.k==="home"){
   h=`<div class="fade">
@@ -391,7 +408,7 @@ function render(){
  $("#bar").style.width=((cur+1)/S.length*100)+"%";
  $("#prev").disabled=cur===0;$("#next").disabled=cur===S.length-1;
  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",s.i!==undefined&&+b.dataset.i===s.i));{const on=document.querySelector("#nav button.on"),nv=document.querySelector("#nav");if(on&&nv){const r=on.getBoundingClientRect(),q=nv.getBoundingClientRect();nv.scrollLeft+=(r.left-q.left)-(q.width-r.width)/2}}
- try{history.replaceState(null,"","#"+hashFor(s))}catch(e){}
+ try{const nh="#"+hashFor(s);if(location.hash!==nh){if(push===true)history.pushState(null,"",nh);else history.replaceState(null,"",nh)}}catch(e){}
  window.scrollTo(0,0);if($("#notesPanel").classList.contains("open"))updateNotes();tr();
 }
 function speakWord(word){if(!('speechSynthesis' in window)){alert('Audio pronunciation is not supported in this browser.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(word);u.lang='en-US';u.rate=.86;u.pitch=1;speechSynthesis.speak(u)}
@@ -400,7 +417,12 @@ function startPractice(unitIndex){const words=U[unitIndex].w.map((w,j)=>({word:w
 function nextPracticeQuestion(){const p=practiceState;if(!p)return;if(!p.remaining.length){$('#practiceQuestion').textContent=`Finished! ${p.score} / ${p.words.length} correct`;$('#practiceChoices').innerHTML='';$('#practiceFeedback').textContent='Great work!';$('#practiceNext').textContent='Practice again';$('#practiceNext').disabled=false;return}const item=p.remaining[0];const wrong=shuf(p.words.filter(x=>x.word!==item.word)).slice(0,3);const choices=shuf([item,...wrong]);p.current=item;p.answered=false;$('#practiceQuestion').textContent=item.meaning;$('#practiceFeedback').textContent='Choose the matching English word.';$('#practiceNext').disabled=true;$('#practiceNext').textContent='Next question →';$('#practiceChoices').innerHTML=choices.map(c=>`<button class="practice-choice" data-word="${esc(c.word)}">${esc(c.word)}</button>`).join('');$('#practiceChoices').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(p.answered)return;p.answered=true;const ok=b.dataset.word===item.word;if(ok)p.score++;$('#practiceChoices').querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.dataset.word===item.word)x.classList.add('correct');else if(x===b)x.classList.add('wrong')});$('#practiceFeedback').textContent=ok?'✓ Correct!':'✗ Correct answer: '+item.word;$('#practiceNext').disabled=false})}
 $('#practiceNext').onclick=()=>{if(!practiceState)return;if(!practiceState.remaining.length){startPractice(S[cur]?.i??0);return}if(!practiceState.answered)return;practiceState.remaining.shift();nextPracticeQuestion()};
 $('#practiceClose').onclick=()=>$('#practicePanel').classList.remove('open');$('#practicePanel').onclick=e=>{if(e.target.id==='practicePanel')$('#practicePanel').classList.remove('open')};
-function go(i){cur=Math.max(0,Math.min(S.length-1,i));render()}
+function go(i){const n=Math.max(0,Math.min(S.length-1,i)),changed=n!==cur;cur=n;render(changed)}
+function slideFromHash(){const h=location.hash,m=h.match(/^#unit-(\d+)-(vocab|grammar|quiz)$/);
+ if(m){const k=U.findIndex(u=>u.n==+m[1]);if(k>=0)return 1+k*3+(m[2]==="grammar"?1:m[2]==="quiz"?2:0)}
+ if(h==="#thanks")return S.length-1;if(h===""||h==="#home")return 0;return null}
+function syncHash(){const k=slideFromHash();if(k!==null&&k!==cur){cur=k;render(false)}}
+window.addEventListener("hashchange",syncHash);window.addEventListener("popstate",syncHash);
 $("#nav").innerHTML=U.map((u,i)=>`<button data-i="${i}">U${u.n}</button>`).join("");
 $("#nav").onclick=e=>{const b=e.target.closest("button");if(b)go(1+ +b.dataset.i*3)};
 const unitNav=$("#nav");
@@ -408,7 +430,9 @@ $("#unitScrollLeft").onclick=()=>unitNav.scrollBy({left:-Math.max(180,unitNav.cl
 $("#unitScrollRight").onclick=()=>unitNav.scrollBy({left:Math.max(180,unitNav.clientWidth*.72),behavior:"smooth"});
 $("#prev").onclick=()=>go(cur-1);$("#next").onclick=()=>go(cur+1);
 $("#homeLink").onclick=e=>{e.preventDefault();go(0)};
-document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="PageDown")go(cur+1);if(e.key==="ArrowLeft"||e.key==="PageUp")go(cur-1)});
+const overlayOpen=()=>$("#practicePanel").classList.contains("open")||$("#overviewPanel").classList.contains("open");
+document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||overlayOpen())return;if(e.target.matches&&e.target.matches("input,textarea,select"))return;
+ if(e.key==="ArrowRight"||e.key==="PageDown")go(cur+1);if(e.key==="ArrowLeft"||e.key==="PageUp")go(cur-1)});
 $("#theme").onclick=()=>{const d=document.documentElement,l=getComputedStyle(d).colorScheme==="light";d.dataset.theme=l?"dark":"light";try{localStorage.setItem("theme",d.dataset.theme)}catch(e){}};
 $("#lang").onclick=()=>{lang=lang==="kh"?"en":"kh";try{localStorage.setItem("lang",lang)}catch(e){}tr()};
 const m=location.hash.match(/unit-(\d+)-(vocab|grammar|quiz)/);
@@ -431,8 +455,10 @@ $('#fullBtn').onclick=async()=>{try{if(!document.fullscreenElement){await docume
 document.addEventListener('fullscreenchange',()=>{document.body.classList.toggle('presentation-mode',!!document.fullscreenElement)});
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.close);el.classList.remove('open');el.setAttribute('aria-hidden','true')});
 $('#overviewPanel').addEventListener('click',e=>{if(e.target.id==='overviewPanel')e.target.classList.remove('open')});
-document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select'))return;const k=e.key.toLowerCase();if(k==='f'){e.preventDefault();$('#fullBtn').click()}else if(k==='o'){e.preventDefault();$('#overviewPanel').classList.contains('open')?$('#overviewPanel').classList.remove('open'):openOverview()}else if(k==='n'){e.preventDefault();$('#notesBtn').click()}else if(k==='p'){e.preventDefault();$('#pointerBtn').click()}else if(k===' '){e.preventDefault();go(cur+1)}else if(k==='escape'){document.body.classList.remove('pointer-on');$('#notesPanel').classList.remove('open');$('#overviewPanel').classList.remove('open')}});
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.target.matches('input,textarea,select'))return;const k=e.key.toLowerCase();if($('#practicePanel').classList.contains('open')){if(k==='escape')$('#practicePanel').classList.remove('open');return}if(k==='f'){e.preventDefault();$('#fullBtn').click()}else if(k==='o'){e.preventDefault();$('#overviewPanel').classList.contains('open')?$('#overviewPanel').classList.remove('open'):openOverview()}else if(k==='n'){e.preventDefault();$('#notesBtn').click()}else if(k==='p'){e.preventDefault();$('#pointerBtn').click()}else if(k===' '){if(e.target.closest&&e.target.closest('button,a,[role=button],summary'))return;e.preventDefault();go(cur+1)}else if(k==='escape'){document.body.classList.remove('pointer-on');$('#notesPanel').classList.remove('open');$('#overviewPanel').classList.remove('open')}});
 
+['overviewPanel','notesPanel','practicePanel'].forEach(id=>{const el=document.getElementById(id),sync=()=>el.setAttribute('aria-hidden',el.classList.contains('open')?'false':'true');
+ new MutationObserver(sync).observe(el,{attributes:true,attributeFilter:['class']});sync()});
 render();
 </script>
 </body>
