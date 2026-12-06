@@ -1,57 +1,44 @@
-**PPIU · Time to Talk · Units 1–15 (Group 4)**  
-Static website (single `index.html`) — vocabulary cards, grammar, quizzes, EN/ខ្មែរ toggle, dark/light theme.  
-   
- No build step. Works on GitHub Pages as-is.  
-**Deploy to GitHub Pages**  
-1. Create a new empty repo on GitHub (e.g. `ppiu-time-to-talk-units-1-15`).  
-2. In this folder:  
-3.   
-```  
-git init  
- git add .  
- git commit -m "PPIU Time to Talk Units 1-15 site"  
- git branch -M main  
- git remote add origin https://github.com/<your-username>/ppiu-time-to-talk-units-1-15.git  
- git push -u origin main  
-   
-```  
-4. GitHub → repo **Settings → Pages → Build and deployment**: Source = *Deploy from a branch*, Branch = `main`, Folder = `/ (root)` → Save.  
-5. After \~1 minute the site is live at `https://<your-username>.github.io/ppiu-time-to-talk-units-1-15/`.  
-The QR code on the last slide automatically uses the live address on `*.github.io`.  
-   
- For a custom domain, add a `CNAME` file and set `SITE` near the top of the `<script>` in `index.html` to that domain.  
-**Presentation controls (updated)**  
-- **F**: Toggle fullscreen presentation mode  
-- **O**: Open slide overview and jump to any section  
-- **N**: Toggle presenter notes  
-- **P**: Toggle the on-screen laser pointer  
-- **Space / → / Page Down**: Next slide  
-- **← / Page Up**: Previous slide  
-- **Esc**: Close overlays and turn off the pointer  
-The presentation also includes Classroom Quiz Mode, which lets the presenter reveal the correct answer after the audience has selected an option. The original lesson content, vocabulary, grammar, examples, group details, language toggle, theme toggle, and GitHub Pages structure are retained.
+# PPIU · Time to Talk · Units 1–15 (Group 4)
 
-## Recent interface improvements
-- The opening “Time to Talk” cover now follows the selected light/dark theme.
-- On mobile screens, the unit navigation includes visible left/right arrows so users can discover and scroll to all Units 1–15.
-- The selected unit scrolls into view automatically on smaller screens.
+Static website — vocabulary cards, grammar, quizzes, EN/ខ្មែរ toggle, dark/light theme, presenter tools.
+No build step. Works on GitHub Pages as-is.
 
-## Bug-fix update
-- Fixed: Khmer closing slide said Units 11–15 (now 1–15); grammar "Note:" sentences are now translated in Khmer; Unit 14 example notes were swapped.
-- Fixed: vocabulary card text no longer clipped; mobile header is compact and scrolls away instead of covering ~30% of the screen.
-- Fixed: Space no longer hijacks focused buttons; Ctrl/Cmd/Alt shortcuts (Ctrl+F, Ctrl+P, Alt+←/→) work normally; arrows/Space ignored while a popup is open; Esc closes Vocabulary Practice.
-- Fixed: browser Back/Forward and editing the `#unit-N-…` hash now change slides.
-- Fixed: Classroom quiz keeps the selected answer and score when you leave and return or toggle the mode.
-- Fixed: panels keep `aria-hidden` in sync when opened and closed.
+## Files (upload ALL of them to the repo root)
+| File | Purpose |
+|---|---|
+| `index.html` | the whole website |
+| `qrcode.min.js` | QR-code library (qrcodejs 1.0.0, MIT). Hosted in this repo so the site no longer loads scripts from a CDN |
+| `qrcode.LICENSE.txt` | licence for the QR library |
+| `tools/update-csp-hash.py` | maintenance tool (see "Editing the site") |
+| `README.md` | this file |
 
+## Deploy to GitHub Pages
+1. Open your repository on GitHub → **Add file → Upload files**, upload every file above (keep the `tools` folder), commit to `main`.
+2. **Settings → Pages**: Source = *Deploy from a branch*, Branch = `main`, Folder = `/ (root)`.
+3. After about a minute the site is live at `https://<username>.github.io/ppiu-time-to-talk-units-1-15/`.
+   If `qrcode.min.js` is missing, the QR code shows a fallback message instead of the QR.
+For a custom domain, add a `CNAME` file and set `SITE` near the top of the `<script>` in `index.html`.
 
-## Security hardening update
-- Added a restrictive Content Security Policy (CSP) allowing only the site itself, the existing QR-code CDN, and the Google Fonts origins already used by the page. The inline application script is authorized by a SHA-256 CSP hash; `unsafe-inline` is not enabled for scripts.
-- Added a strict-origin-when-cross-origin referrer policy and `nosniff` content-type protection.
-- Strengthened the HTML escaping helper to encode ampersands, angle brackets, double quotes, and apostrophes before interpolating lesson strings into HTML text/attribute contexts.
-- Kept the original lesson content, quiz behavior, QR feature, language/theme controls, and presentation features.
+## Editing the site (IMPORTANT)
+The Content Security Policy contains a SHA-256 hash of the inline `<script>` in `index.html`.
+**After any edit to that script — even one space — run:**
+```
+python3 tools/update-csp-hash.py
+```
+Otherwise browsers block the script and the page is empty. Edits to the HTML/CSS outside the `<script>` do not need this.
 
-### Deployment and remaining security notes
-- Upload `index.html` and `README.md` from the ZIP's top-level project folder to the root of your GitHub Pages repository (do not upload the ZIP as the website).
-- The QR-code script still loads from cdnjs. CSP restricts its allowed origin, but this version does not include Subresource Integrity (SRI); for stronger supply-chain protection, vendor a reviewed copy of that library into the repository or add a verified SRI hash. Do not guess an SRI hash.
-- GitHub Pages does not let this static site set arbitrary HTTP response headers. The CSP here is delivered as a meta policy; directives such as `frame-ancestors` and `X-Frame-Options` cannot be enforced from a meta tag.
-- This is a source-level hardening pass, not a guarantee that the live site is vulnerability-free or a substitute for a full penetration test. Protect the GitHub account with 2FA and review repository collaborators and branch protections.
+## Presentation controls
+- **F** fullscreen presentation mode · **O** slide overview · **N** presenter notes · **P** laser pointer
+- **Space / → / Page Down** next slide · **← / Page Up** previous slide · **Esc** close overlays
+- Browser shortcuts (Ctrl+F, Ctrl+P, Alt+←/→ …) are left alone. Classroom Quiz Mode lets the presenter reveal answers after the audience votes.
+
+## Security
+- Content Security Policy (meta tag): scripts only from this site + the hashed inline script (no `unsafe-inline` for scripts, no third-party script hosts); fonts only from Google Fonts; no frames, objects or form posts; `strict-origin-when-cross-origin` referrer policy.
+- HTML escaping helper encodes `& < > " '`; no `eval`, no inline event handlers; the QR library is self-hosted (npm `qrcodejs@1.0.0`, tarball checksum verified against the npm registry).
+- Limits of GitHub Pages: HTTP headers such as `frame-ancestors` / `X-Frame-Options` cannot be set, so clickjacking cannot be fully blocked. Google Fonts is still loaded from Google. Protect the GitHub account with 2FA and review collaborators/branch protection.
+- This is a source-level hardening pass, not a penetration test.
+
+## Change log
+**v4** – security build merged with all fixes below; QR library self-hosted (no CDN, no SRI gap); `<noscript>` message (EN/ខ្មែរ) when JavaScript is off; `tools/update-csp-hash.py`.
+**v3** – Khmer mode translates cover page, Vocabulary Practice popup, Slide Overview and Presenter Notes; popups trap Tab focus and return it on close; darker gold for readable contrast in light theme; theme button uses an SVG icon; equal header-button heights; accessible names for unit buttons and flip-card state; Open Graph link-preview tags.
+**v2** – Khmer closing slide says Units 1–15; grammar "Note:" sentences translated to Khmer; Unit 14 example notes un-swapped; vocabulary cards size to their text (no clipped text); compact mobile header; Space no longer hijacks focused buttons and Ctrl/Cmd/Alt shortcuts work; arrows/Space ignored while a popup is open and Esc closes Vocabulary Practice; Back/Forward and `#unit-N-…` hash links change slides; Classroom quiz keeps answer and score; `aria-hidden` kept in sync.
